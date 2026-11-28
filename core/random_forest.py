@@ -62,6 +62,7 @@ class _Arbre:
 
     def fit(self, X, y):
         """Entraîne l'arbre sur (X, y)."""
+
         self.racine = self._construire(X, y, 0)
         return self
 
@@ -114,6 +115,8 @@ class RandomForest(BaseModel):
     def fit(self, X, y):
         """Entraîne chaque arbre sur un échantillon bootstrap de (X, y)."""
         X, y = np.asarray(X), np.asarray(y)
+        if len(X) != len(y):
+            raise ValueError("X et y doivent avoir le même nombre de lignes")
         n = len(y)
         self.arbres = []
         for _ in range(self.n_trees):
